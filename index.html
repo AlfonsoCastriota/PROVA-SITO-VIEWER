@@ -1,0 +1,619 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Basta Ascoltare: Il mistero del Castello di Copertino</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+:root {
+  --bg: #020503;
+  --panel: #040a06;
+  --fg: #4dff88;
+  --dim: #23974d;
+  --line: #166a35;
+  --hi: #ffb347;
+  --font: "VT323", "Courier New", ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 22px;
+  line-height: 1.25;
+}
+.screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.scan {
+  position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(0,0,0,.22) 3px, rgba(0,0,0,.22) 4px);
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
+
+.bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+  background: var(--fg); color: var(--bg);
+  padding: 2px 10px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.bar nav { display: flex; gap: 14px; }
+.bar nav a { padding: 0 4px; }
+.bar nav a[aria-current="page"] { background: var(--bg); color: var(--fg); }
+.bar nav a:hover { background: var(--bg); color: var(--fg); }
+
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(260px, 400px) minmax(0, 1fr);
+  gap: 0;
+  border: 2px solid var(--line);
+  border-top: 0;
+  background: var(--panel);
+}
+.side {
+  border-right: 2px solid var(--line);
+  padding: 12px 12px 16px;
+  min-width: 0;
+}
+.cap { color: var(--dim); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 8px; }
+#tree { overflow-x: auto; padding-bottom: 6px; }
+.row {
+  display: flex; align-items: flex-start; width: 100%;
+  background: none; border: 0; padding: 0 4px; margin: 0;
+  font: inherit; color: var(--fg); text-align: left;
+  white-space: normal; cursor: pointer;
+}
+.row .tw { white-space: pre; flex: none; }
+.row .lb { min-width: 0; overflow-wrap: anywhere; }
+.row:hover { background: var(--line); }
+.row.sel { background: var(--fg); color: var(--bg); }
+.row .tw { color: var(--dim); }
+.row.sel .tw { color: var(--bg); }
+
+.center { padding: 20px clamp(14px, 4vw, 40px) 28px; min-width: 0; }
+.view[hidden] { display: none; }
+.logo {
+  margin: 4px 0 0;
+  font-weight: 400;
+  font-size: clamp(46px, 9.5vw, 98px);
+  line-height: .95;
+  letter-spacing: .08em;
+  text-shadow: 0 0 10px rgba(77,255,136,.45);
+}
+.mistero {
+  font-size: clamp(24px, 5vw, 42px);
+  margin-top: 5px;
+  color: var(--dim);
+  text-transform: none;
+}
+
+.sub { margin: 6px 0 0; color: var(--dim); text-transform: uppercase; letter-spacing: .14em; }
+.cur { display: inline-block; width: .55em; height: .9em; background: var(--fg); vertical-align: -.1em; margin-left: .12em; animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.rule { border: 0; border-top: 2px dashed var(--line); margin: 22px 0; }
+
+form { display: grid; gap: 14px; max-width: 640px; }
+.fld { display: grid; gap: 2px; }
+.fld label { color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+.fld label::before { content: "> "; color: var(--fg); }
+input, textarea {
+  width: 100%;
+  font: inherit; color: var(--fg); caret-color: var(--fg);
+  background: transparent;
+  border: 0; border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  padding: 4px 2px;
+}
+textarea { min-height: 7.5em; resize: vertical; border: 2px solid var(--line); padding: 6px 8px; }
+input:focus, textarea:focus { outline: none; border-color: var(--fg); background: rgba(77,255,136,.06); }
+::placeholder { color: var(--dim); opacity: .8; }
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.btn {
+  display: inline-block;
+  font: inherit; color: var(--fg); background: transparent;
+  border: 2px solid var(--fg); padding: 2px 16px; cursor: pointer;
+  text-transform: uppercase; letter-spacing: .1em;
+}
+.btn:hover { background: var(--fg); color: var(--bg); }
+#status { color: var(--hi); min-height: 1.25em; }
+
+.btn-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--fg);
+  color: var(--bg);
+  border: 2px solid var(--fg);
+  padding: 2px 16px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  width: fit-content;
+}
+.btn-file:hover {
+  background: transparent;
+  color: var(--fg);
+}
+.btn-file svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.path { color: var(--dim); margin: 0 0 10px; overflow-wrap: anywhere; }
+.doc { border: 2px solid var(--line); padding: 14px 16px; max-width: 70ch; }
+.doc.wide { max-width: 100%; }
+.doc h2, .letter h2 { margin: 0 0 10px; font-weight: 400; font-size: 1.5em; letter-spacing: .06em; text-transform: uppercase; }
+.letter { max-width: 62ch; }
+.letter p, .doc p, .doc div.body-content { margin: 0 0 16px; }
+.dim { color: var(--dim); }
+
+.msg-block {
+  margin: 18px 0;
+  padding-left: 15px;
+  border-left: 2px solid var(--line);
+  color: var(--fg);
+}
+
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px;
+  background: var(--line); color: var(--fg);
+  padding: 2px 10px; text-transform: uppercase; letter-spacing: .06em;
+}
+
+@media (max-width: 760px) {
+  body { font-size: 20px; }
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .side { border-right: 0; border-bottom: 2px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) { .cur { animation: none; } }
+</style>
+
+<div class="screen">
+  <header class="bar">
+    <span>Basta Ascoltare: Il mistero del Castello di Copertino · Archivio · Terminale 01</span>
+    <nav aria-label="Menu principale">
+      <a href="#home" id="nav-home">[Home]</a>
+      <a href="#info" id="nav-info">[?]</a>
+    </nav>
+  </header>
+
+  <div class="main">
+    <aside class="side" aria-label="Elenco puntate">
+      <p class="cap">C:\BASTAASCOLTARE\PUNTATE</p>
+      <div id="tree" role="tree"></div>
+    </aside>
+
+    <main class="center">
+      <section class="view" id="view-home">
+        <h1 class="logo">BASTA<br>ASCOLTARE<span class="cur" aria-hidden="true"></span></h1>
+        <p class="mistero">Il mistero del Castello di Copertino</p>
+        <p class="sub">Archivio online · accesso riservato</p>
+        <hr class="rule">
+        <p class="cap">Scrivi all'archivio</p>
+        <form id="contact" novalidate>
+          <div class="fld"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" placeholder="come ti chiami"></div>
+          <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="dove possiamo risponderti"></div>
+          
+          <div class="fld">
+            <label>Allegato</label>
+            <label for="file" class="btn-file" tabindex="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+              <span id="file-label">SFOGLIA...</span>
+            </label>
+            <input type="file" id="file" name="file" style="display:none;" onchange="document.getElementById('file-label').textContent = this.files.length > 0 ? this.files[0].name : 'SFOGLIA...'">
+          </div>
+
+          <div class="fld"><label for="msg">Messaggio</label><textarea id="msg" name="msg" placeholder="scrivi qui..."></textarea></div>
+          <div class="btns">
+            <button class="btn" type="submit">[ Invia ]</button>
+            <span id="status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="view letter" id="view-info" hidden>
+        <p class="path">C:\BASTAASCOLTARE\INFO\NOTA ANDREA.TXT</p>
+        <h2>NOTA DEL CURATORE</h2>
+        
+        <p>Se state leggendo queste pagine, significa che il mio lavoro di archiviazione è andato a buon fine.</p>
+        
+        <p>Sono Andrea Sarri, amministratore del sito ufficiale del podcast <em>Basta ascoltare: Il mistero del Castello di Copertino</em> (www.bastaascoltare.it). A quasi due mesi dall’ultima trasmissione, ho deciso di raccogliere, ordinare e trascrivere integralmente tutte le puntate originali, le registrazioni audio e i reperti documentali per trasformarli in questo libro. Volevo che ne restasse una traccia fisica, tangibile, qualcosa che non potesse essere cancellato con un semplice click o con il sequestro di un server. Con questo stesso scopo ho trasformato la show page del podcast in una directory pubblica e permanente.</p>
+        
+        <p>Da quella maledetta notte dell'Episodio 10, durante la diretta streaming nella Cappella di San Marco, Lorenzo ed Echo (il cui vero nome è Vittoria De Masi) sono scomparsi. Svaniti nel nulla, lasciandosi dietro solo un telefono frantumato e uno schermo nero.</p>
+        
+        <p>Molti ascoltatori e chi ha indagato credono che si tratti di una colossale messinscena. I giornali insinuano che Lorenzo e Vittoria siano scappati volontariamente, orchestrando una finta sparizione per creare hype, fare pubblicità al podcast e lucrare sul mistero. Una banale, macabra trovata di marketing… un tributo a Cannibal Holocaust di Deodato o, per i più giovani, a The Blair Witch Project.</p>
+        
+        <p>Ma chi ha lavorato con loro sa che non è così. Chi ha riascoltato la registrazione dell'ultima trasmissione sa che nessuno simulerebbe un terrore del genere. Nessuno frantumerebbe la propria vita in quel modo per qualche migliaio di follower.</p>
+        
+        <p>Io e pochi altri siamo convinti che c'è qualcosa di antico e affamato sotto il pavimento di quel castello, qualcosa che ha trovato il modo di nutrirsi attraverso i nostri stessi schermi. Deve essere qualcosa che manipola la realtà e le menti: perché nello streaming si parla di pavimento crollato. Ma il castello è integro e il pavimento è lì! Ci sono stato e l’ho visto! L’odore no, quell’odore di sangue e incenso lo si sente ancora… o, per lo meno, io l’ho sentito.</p>
+        
+        <p>Io non so che pensare, anche perché la stessa notte dello streaming e la mattina dopo, quando ancora non sapevamo nulla del fatto che Lorenzo e Vittoria fossero spariti, quando ancora erano solo dei timori del cerchio più stretto del podcast, prima che la loro scomparsa fosse di dominio pubblico e prima del clamore. È successo qualcosa che non mi so spiegare. Qualcosa da cui mi sono tenuto lontano per tutte queste settimane.</p>
+        
+        <p>Su bastaascoltare.it era ed è presente un form di contatto. Nel volgere di poche ore sono arrivati quattro messaggi ai quali non è stato possibile rispondere in quanto gli indirizzi mail sono stati cancellati o erano falsi al momento in cui sono stati inseriti. Ve li riporto nell’ordine in cui sono arrivati e lascio a voi trarre conclusioni:</p>
+        
+        <div class="msg-block">
+          <strong>A:</strong> scrivici@bastaascoltare.it<br>
+          <strong>Time:</strong> XX/XX/2026 h.04.18<br>
+          <strong>Da:</strong> L15_40@15.40<br>
+          <strong>Messaggio:</strong> Non siamo sotto il pavimento. Non ci sono porte, qui. C'è solo il rumore. Non lasciate acceso nessun monitor.
+        </div>
+
+        <div class="msg-block">
+          <strong>A:</strong> scrivici@bastaascoltare.it<br>
+          <strong>Time:</strong> XX/XX/2026 h.05.32<br>
+          <strong>Da:</strong> V15_40@15.40<br>
+          <strong>Messaggio:</strong> Lorenzo dice che non si deve rispondere. Che non si deve scrivere. Ma io ricordo ancora quello che hai detto, LobsterLow. Smettila di fingere di esserci.
+        </div>
+
+        <div class="msg-block">
+          <strong>A:</strong> scrivici@bastaascoltare.it<br>
+          <strong>Time:</strong> XX/XX/2026 h.06.12<br>
+          <strong>Da:</strong> 15_40@15.40<br>
+          <strong>Messaggio:</strong><br>
+          <strong>Allegato:</strong> Copertino_L_V.mp3<br>
+          Il file audio contiene sedici secondi di un silenzio quasi totale, rotto da un gocciolio denso su pietra. Negli ultimi istanti, due suoni, simili a rantolii, forse parole pronunciate a bassa voce.
+        </div>
+
+        <div class="msg-block">
+          <strong>A:</strong> scrivici@bastaascoltare.it<br>
+          <strong>Time:</strong> XX/XX/2026 h.08.27<br>
+          <strong>Da:</strong> 15_40@15.40<br>
+          <strong>Messaggio:</strong> Grazie 1540 volte. 👁️
+        </div>
+        
+        <p>Prima di pubblicare ho letto e riletto cento volte questi messaggi, ho cercato indirizzi e dominio, che sono ovviamente falsi. Così come illeggibili risultano i log del server per risalire agli indirizzi IP e altre informazioni utili. Solo queste quattro tracce nel giro di neanche 4 ore. Prima che chiunque potesse sapere, lontano da mitomani e burloni. Poi solo silenzio.</p>
+        
+        <p>Il sito del podcast rimarrà attivo e i file resteranno online a disposizione di chiunque voglia continuare a indagare, nonostante le pressioni per oscurarli, e per mantenere vivo il lavoro svolto da Lorenzo e Vittoria.</p>
+        
+        <p>Leggete questo libro, studiate i documenti, ma fate attenzione alle ombre e ai suoni che vi circondano. Non so se Lorenzo e Vittoria siano ancora là sotto o se facciano ormai parte della pietra, ma so che l'entità che li ha presi è lì ed è sempre in ascolto.</p>
+        
+        <p>A noi non resta che fare altrettanto.</p>
+        
+        <p>Basta ascoltare.</p>
+      </section>
+
+      <section class="view" id="view-file" hidden>
+        <p class="path" id="file-path"></p>
+        <div class="doc" id="doc-box">
+          <h2 id="file-title"></h2>
+          <div id="file-body" class="body-content dim"></div>
+          <button class="btn" type="button" id="file-back">[ Indietro ]</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <span>Dati di esempio</span>
+    <span>F1 = ? · Esc = Home</span>
+  </footer>
+</div>
+
+<div class="scan" aria-hidden="true"></div>
+
+<script>
+var episodes = [
+  { 
+    n: 1, 
+    title: "Come tutto ha inizio", 
+    audio: "audio/Puntata 1 Come tutto ha inizio.mp3", 
+    audioDesc: "<p>Tutto ha inizio con una scoperta inaspettata in un fascicolo d'inchiesta. Lorenzo intraprende una strada che lo porterà lontano.</p><p class='dim'>Riproduzione traccia audio:</p>",
+    docs: [ 
+      { 
+        name: "Documento 1.1 - Forum copertinouberalles", 
+        f: "FORUM_2008.HTML", 
+        externalUrl: "documenti episodi/Episodio_1_FORM.html",
+        externalDesc: "<p>Archivio web recuperato (copia cache del 03/07/2008).</p><p class='dim'>Clicca sul pulsante qui sotto per aprire la pagina ricostruita del forum in una nuova scheda:</p>",
+        externalBtn: "[ APRI FORUM: copertinouberalles.html ]"
+      },
+      { 
+        name: "Documento 1.2 - Trascrizione chat", 
+        f: "DOC1.TXT", 
+        externalUrl: "viewer.html?doc=chatEp1",
+        externalDesc: "<p>Trascrizione integrale della chat privata tra Marco_elle e SaintGilles15_40 (03-04 Luglio 2008).</p><p class='dim'>Clicca sul pulsante qui sotto per aprire il documento in una nuova scheda:</p>",
+        externalBtn: "[ APRI REPERTO: DOC1.TXT ]"
+      }
+    ] 
+  },
+  { 
+    n: 2, 
+    title: "Una prima traccia", 
+    docs: [ 
+      { 
+        name: "Documento 2.1 - Pagina ItalianHorror", 
+        f: "Episodio_2_IH.html", 
+        externalUrl: "documenti episodi/Episodio_2_IH.html",
+        externalDesc: "<p>Snapshot archivio web – Discussione rimossa dalla sezione <strong>r/ItalianHorror</strong>.</p><p class='dim'>Clicca sul pulsante qui sotto per consultare il thread originale in una nuova scheda:</p>",
+        externalBtn: "[ APRI PAGINA: r/ItalianHorror ]"
+      },
+      { 
+        name: "Documento 2.2 - Thread archiviato", 
+        f: "DOC2.TXT", 
+        externalUrl: "viewer.html?doc=martyEp2",
+        externalDesc: "<p>Trascrizione integrale del video di MartyGhost e dei commenti archiviati.</p><p class='dim'>Clicca sul pulsante qui sotto per aprire il documento in una nuova scheda:</p>",
+        externalBtn: "[ APRI REPERTO: DOC2.TXT ]"
+      } 
+    ] 
+  },
+  { 
+    n: 3, 
+    title: "Salento Nero", 
+    docs: [ 
+      { 
+        name: "Documento 3. Racconto “I biscotti di San Sebastiano”", 
+        f: "DOC3_SCANSIONI\\", 
+        externalUrl: "viewer.html?doc=salentonero",
+        externalDesc: "<p>Scansioni originali delle pagine del volume (copertina, frontespizio e pp. 43-45).</p><p class='dim'>Clicca sul pulsante qui sotto per aprire la galleria con zoom in una nuova scheda:</p>",
+        externalBtn: "[ APRI SCANSIONI: Salento Nero ]"
+      } 
+    ] 
+  },
+  { n: 4, title: "Siamo seguiti!", docs: [
+      { name: "Documento 4.1: Messaggio Diretto di Graziano Meliti a @EchoGirl", f: "DOC4_1.TXT" },
+      { name: "Documento 4.2: Post “Alfonso. Basta ascoltare!” e relativi commenti", f: "DOC4_2.TXT" }
+  ] },
+  { n: 5, title: "I cinque topini", docs: [
+      { name: "Documento 5.1: Articolo da “La Voce del Salento”", f: "DOC5_1.TXT" },
+      { name: "Documento 5.2: Trascrizione nastro magnetico (Reperto giudiziario)", f: "DOC5_2.TXT" }
+  ] },
+  { n: 6, title: "Il Diario di Carla", docs: [
+      { 
+        name: "Documento 6.1. Il Diario di Carla L. (Trascrizione OCR)", 
+        f: "DOC6_1.TXT", 
+        externalUrl: "viewer.html?doc=diarioCarlaText",
+        externalDesc: "<p>Trascrizione OCR integrale curata da Lorenzo Ferri.</p><p class='dim'>Clicca sul pulsante qui sotto per aprire il testo in una nuova scheda:</p>",
+        externalBtn: "[ APRI TRASCRIZIONE OCR ]"
+      },
+      { 
+        name: "Documento 6.2. Il Diario di Carla L. (Scansione originale)", 
+        f: "DOC6_2_SCANSIONI\\", 
+        externalUrl: "viewer.html?doc=diarioCarla",
+        externalDesc: "<p>Scansioni originali delle 11 pagine del quaderno in pelle nera di Carla L. (1973–1974).</p><p class='dim'>Clicca sul pulsante qui sotto per aprire la galleria con zoom in una nuova scheda:</p>",
+        externalBtn: "[ APRI GALLERIA: Diario di Carla (11 Tavole) ]"
+      }
+  ] },
+  { n: 7, title: "L'occhio di vetro", docs: [
+      { name: "Documento 7.1: Email di Anna R.", f: "DOC7_1.TXT" },
+      { name: "Documento 7.2: File allegato Registro_Turno_CarloR*****.pdf", f: "DOC7_2.PDF" }
+  ] },
+  { n: 8, title: "Il cielo di cenere", docs: [
+      { name: "Documento 8.1: Regio Esercito (Caporale Fante Coralli Giuseppe)", f: "DOC8_1.TXT" },
+      { name: "Documento 8.2: United States Army (Pfc. Hatton Thomas R.)", f: "DOC8_2.TXT" },
+      { name: "Documento 8.3: War Office / Casualty Branch (Corporal Davies William James)", f: "DOC8_3.TXT" },
+      { name: "Documento 8.4: Ufficio di Sanità Militare di Copertino (Aviere Manca Luciano)", f: "DOC8_4.TXT" }
+  ] },
+  { n: 9, title: "La Geometria del Male", docs: [] },
+  { n: 10, title: "LIVE STREAM", live: true, docs: [] }
+];
+
+var otherDocs = [
+  { 
+    name: "1. Appunti Lorenzo", 
+    f: "APPUNTI_LORENZO\\", 
+    externalUrl: "viewer.html?doc=appuntiLorenzo",
+    externalDesc: "<p>Lorenzo amava disegnare sul suo tablet durante le riunioni di redazione o quando ragionava sui casi. Queste sono 16 tavole inviate sui gruppi di lavoro.</p><p class='dim'>Clicca sul pulsante qui sotto per aprire la galleria completa con zoom in una nuova scheda:</p>",
+    externalBtn: "[ APRI GALLERIA: Appunti Lorenzo (16 Tavole) ]"
+  },
+  { 
+    name: "2. Software", 
+    children: [
+      { 
+        name: "Basta_Ascoltare_CCTV_Lab.exe", 
+        f: "BASTA_ASCOLTARE_CCTV_LAB.EXE", 
+        externalUrl: "viewer.html?doc=cctvLab",
+        externalDesc: "<p>Eseguibile Windows pronto per il trasferimento locale (v1.1.2) – Software per la realizzazione di flussi video creepy.</p><p class='dim'>Clicca sul pulsante qui sotto per aprire la scheda di download in una nuova scheda:</p>",
+        externalBtn: "[ APRI SCHEDA SOFTWARE: CCTV_LAB.EXE ]"
+      },
+      { 
+        name: "README.txt", 
+        f: "README.TXT", 
+        externalUrl: "viewer.html?doc=readmeTxt",
+        externalDesc: "<p>Documentazione tecnica e note di rilascio di Basta Ascoltare CCTV Lab v1.1.2.</p><p class='dim'>Clicca sul pulsante qui sotto per aprire il file di testo in una nuova scheda:</p>",
+        externalBtn: "[ APRI REPERTO: README.TXT ]"
+      }
+    ]
+  },
+  { 
+    name: "3. Audio messaggio", 
+    f: "Copertino_L_V.mp3", 
+    externalUrl: "viewer.html?doc=audioMsg",
+    externalDesc: "<p>File audio allegato al messaggio intercettato delle 06:12 da <code>15_40@15.40</code>.</p><p class='dim'>Clicca sul pulsante qui sotto per aprire il player in una nuova scheda:</p>",
+    externalBtn: "[ APRI AUDIO: Copertino_L_V.mp3 ]"
+  },
+  { 
+    name: "4. Video Streaming", 
+    f: "VIDEO_STREAMING.MP4", 
+    externalUrl: "viewer.html?doc=videoStream",
+    externalDesc: "<p>Flusso video registrato durante la diretta nella Cappella di San Marco.</p><p class='dim'>Clicca sul pulsante qui sotto per aprire il player video in una nuova scheda:</p>",
+    externalBtn: "[ APRI VIDEO: VIDEO_STREAMING.MP4 ]"
+  }
+];
+
+var open = {};          
+var selected = null;    
+var tree = document.getElementById('tree');
+
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+function addRow(prefix, mark, label, id, opts) {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'row' + (selected === id ? ' sel' : '');
+  b.setAttribute('role', 'treeitem');
+  if (opts.folder) b.setAttribute('aria-expanded', open[id] ? 'true' : 'false');
+  var tw = document.createElement('span');
+  tw.className = 'tw';
+  tw.textContent = prefix;
+  b.appendChild(tw);
+  var lb = document.createElement('span');
+  lb.className = 'lb';
+  lb.textContent = mark + label;
+  b.appendChild(lb);
+  b.addEventListener('click', opts.onClick);
+  tree.appendChild(b);
+}
+
+function addNodes(nodes, prefix) {
+  nodes.forEach(function (node, i) {
+    var last = i === nodes.length - 1;
+    var conn = prefix + (last ? '└─ ' : '├─ ');
+    if (node.folder) {
+      addRow(conn, open[node.id] ? '[-] ' : '[+] ', node.label, node.id, {
+        folder: true,
+        onClick: function () { open[node.id] = !open[node.id]; render(); }
+      });
+      if (open[node.id]) addNodes(node.children, prefix + (last ? '   ' : '│  '));
+    } else {
+      addRow(conn, '', node.label, node.id, {
+        onClick: function () { selected = node.id; showFile(node); render(); }
+      });
+    }
+  });
+}
+
+function docNodes(list, base, pathBase) {
+  return list.map(function (d, i) {
+    var id = base + '/' + i;
+    if (d.children) {
+      return { 
+        folder: true, 
+        label: d.name, 
+        id: id, 
+        children: docNodes(d.children, id, pathBase + d.name.toUpperCase() + '\\') 
+      };
+    }
+    return { 
+      label: d.name, 
+      id: id, 
+      path: pathBase + d.f, 
+      title: d.name, 
+      audio: d.audio || null,
+      audioDesc: d.audioDesc || null,
+      externalUrl: d.externalUrl || null,
+      externalDesc: d.externalDesc || null,
+      externalBtn: d.externalBtn || null,
+      body: 'Il documento verrà mostrato qui.' 
+    };
+  });
+}
+
+function render() {
+  tree.innerHTML = '';
+  episodes.forEach(function (ep) {
+    var id = 'p' + ep.n;
+    var base = 'C:\\BASTAASCOLTARE\\PUNTATA' + pad(ep.n) + '\\';
+    var epLabel = 'Episodio ' + ep.n + ': ' + ep.title;
+    addRow('', open[id] ? '[-] ' : '[+] ', 'PUNTATA ' + pad(ep.n), id, {
+      folder: true,
+      onClick: function () { open[id] = !open[id]; render(); }
+    });
+    if (!open[id]) return;
+    var epNode = { 
+      label: epLabel, 
+      id: id + '/ep', 
+      path: base + 'EPISODIO.MP3', 
+      title: epLabel, 
+      audio: ep.audio || null, 
+      audioDesc: ep.audioDesc || null,
+      body: ep.live ? 'La registrazione della diretta comparirà qui.' : 'Il player dell\'episodio comparirà qui.' 
+    };
+    if (ep.docs.length === 0) { addNodes([epNode], ''); return; }
+    var docs;
+    if (ep.docs.length === 1) {
+      var only = ep.docs[0];
+      docs = { 
+        label: only.name, 
+        id: id + '/doc', 
+        path: base + 'DOCUMENTI\\' + only.f, 
+        title: only.name, 
+        audio: only.audio || null,
+        audioDesc: only.audioDesc || null,
+        externalUrl: only.externalUrl || null,
+        externalDesc: only.externalDesc || null,
+        externalBtn: only.externalBtn || null,
+        body: 'Il documento verrà mostrato qui.' 
+      };
+    } else {
+      docs = { folder: true, label: 'Documenti', id: id + '/docs', children: docNodes(ep.docs, id + '/docs', base + 'DOCUMENTI\\') };
+    }
+    addNodes([epNode, docs], '');
+  });
+
+  var spacer = document.createElement('div');
+  spacer.style.height = '24px';
+  spacer.setAttribute('aria-hidden', 'true');
+  tree.appendChild(spacer);
+
+  var otherId = 'altri-doc';
+  addRow('', open[otherId] ? '[-] ' : '[+] ', 'ALTRI DOCUMENTI', otherId, {
+    folder: true,
+    onClick: function () { open[otherId] = !open[otherId]; render(); }
+  });
+  if (open[otherId]) {
+    addNodes(docNodes(otherDocs, otherId, 'C:\\BASTAASCOLTARE\\ALTRI_DOCUMENTI\\'), '');
+  }
+}
+
+var views = { home: document.getElementById('view-home'), info: document.getElementById('view-info'), file: document.getElementById('view-file') };
+function setView(name) {
+  Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
+  document.getElementById('nav-home').setAttribute('aria-current', name === 'home' ? 'page' : 'false');
+  document.getElementById('nav-info').setAttribute('aria-current', name === 'info' ? 'page' : 'false');
+  if (name !== 'file') { selected = null; render(); }
+}
+
+function showFile(node) {
+  document.getElementById('file-path').textContent = node.path;
+  document.getElementById('file-title').textContent = node.title;
+  
+  var bodyEl = document.getElementById('file-body');
+  bodyEl.innerHTML = '';
+  bodyEl.style.whiteSpace = 'normal';
+  bodyEl.className = 'body-content dim';
+
+  if (node.audio) {
+    bodyEl.className = 'body-content';
+    var desc = node.audioDesc || '<p class="dim">Riproduzione traccia audio:</p>';
+    bodyEl.innerHTML = desc + '<audio controls src="' + encodeURI(node.audio) + '" style="width:100%; margin-top:6px;"></audio>';
+  } else if (node.externalUrl) {
+    bodyEl.className = 'body-content';
+    var extDesc = node.externalDesc || '<p class="dim">Clicca sul pulsante qui sotto per aprire il reperto in una nuova scheda:</p>';
+    var extBtn = node.externalBtn || '[ APRI REPERTO IN NUOVA SCHEDA ]';
+    bodyEl.innerHTML = extDesc + '<a class="btn" href="' + encodeURI(node.externalUrl) + '" target="_blank">' + extBtn + '</a>';
+  } else {
+    bodyEl.textContent = node.body;
+  }
+  
+  setView('file');
+}
+
+function fromHash() { setView(location.hash === '#info' ? 'info' : 'home'); }
+window.addEventListener('hashchange', fromHash);
+document.getElementById('file-back').addEventListener('click', function () { setView('home'); });
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'F1') { e.preventDefault(); location.hash = '#info'; }
+  if (e.key === 'Escape') { location.hash = '#home'; setView('home'); }
+});
+
+document.getElementById('contact').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var s = document.getElementById('status');
+  var ok = ['nome', 'email', 'msg'].every(function (id) { return document.getElementById(id).value.trim(); });
+  s.textContent = ok ? 'Anteprima: il modulo non è ancora collegato a un servizio di invio.' : 'Compila nome, email e messaggio.';
+});
+
+render();
+fromHash();
+</script>
+
+</body></html>
